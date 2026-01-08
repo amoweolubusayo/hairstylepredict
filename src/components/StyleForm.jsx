@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-// Hairstyle images - Black women with various styles
+// Hairstyle images - Black African women with various styles (Unsplash stock photos)
 const HAIRSTYLE_IMAGES = {
   knotless: 'https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?w=120&h=120&fit=crop&crop=face',
   box_braids: 'https://images.unsplash.com/photo-1611432579699-484f7990b127?w=120&h=120&fit=crop&crop=face',
   frontal: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&h=120&fit=crop&crop=face',
-  glueless_wig: 'https://images.unsplash.com/photo-1592124549776-a7f0cc973b24?w=120&h=120&fit=crop&crop=face',
-  silk_press: 'https://images.unsplash.com/photo-1536896407451-6e3dd976edd1?w=120&h=120&fit=crop&crop=face',
-  twists: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=120&h=120&fit=crop&crop=face',
-  cornrows: 'https://images.unsplash.com/photo-1594123708143-1c9c58b94a65?w=120&h=120&fit=crop&crop=face',
+  glueless_wig: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=120&h=120&fit=crop&crop=face',
+  silk_press: 'https://images.unsplash.com/photo-1611073615830-4e3e64945851?w=120&h=120&fit=crop&crop=face',
+  twists: 'https://images.unsplash.com/photo-1618834705847-927b77498c7c?w=120&h=120&fit=crop&crop=face',
+  cornrows: 'https://images.unsplash.com/photo-1634228877579-7236f158c61f?w=120&h=120&fit=crop&crop=face',
 };
 
 const QUESTIONS = [
@@ -82,9 +82,9 @@ const QUESTIONS = [
 function ProgressBar({ current, total }) {
   const percentage = ((current + 1) / total) * 100;
   return (
-    <div className="w-full bg-primary-200/50 rounded-full h-1.5 mb-8">
+    <div className="w-full bg-primary-200/50 rounded-full h-1 sm:h-1.5 mb-6 sm:mb-8">
       <div
-        className="bg-gradient-to-r from-primary-500 to-primary-600 h-1.5 rounded-full transition-all duration-300 ease-out"
+        className="bg-gradient-to-r from-primary-500 to-primary-600 h-1 sm:h-1.5 rounded-full transition-all duration-300 ease-out"
         style={{ width: `${percentage}%` }}
       />
     </div>
@@ -95,23 +95,23 @@ function HairstyleOption({ option, selected, onClick }) {
   return (
     <button
       onClick={() => onClick(option.value)}
-      className={`w-full text-left p-3 rounded-xl border-2 transition-all duration-200 ${
+      className={`w-full text-left p-2.5 sm:p-3 rounded-xl border-2 transition-all duration-200 active:scale-[0.98] ${
         selected
           ? 'border-primary-500 bg-primary-50'
           : 'border-primary-200/60 bg-white/60 hover:border-primary-300 hover:bg-white/80'
       }`}
     >
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 sm:gap-4">
         <img
           src={HAIRSTYLE_IMAGES[option.value]}
-          alt={option.label}
-          className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
+          alt={`${option.label} style illustration`}
+          className="w-11 h-11 sm:w-14 sm:h-14 rounded-lg object-cover flex-shrink-0"
         />
-        <span className={`font-medium ${selected ? 'text-primary-900' : 'text-primary-800'}`}>
+        <span className={`font-medium text-sm sm:text-base ${selected ? 'text-primary-900' : 'text-primary-800'}`}>
           {option.label}
         </span>
         {selected && (
-          <svg className="w-5 h-5 text-primary-600 ml-auto" fill="currentColor" viewBox="0 0 20 20">
+          <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary-600 ml-auto flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
         )}
@@ -124,16 +124,16 @@ function OptionButton({ option, selected, onClick }) {
   return (
     <button
       onClick={() => onClick(option.value)}
-      className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 ${
+      className={`w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-200 active:scale-[0.98] ${
         selected
           ? 'border-primary-500 bg-primary-50 text-primary-900'
           : 'border-primary-200/60 bg-white/60 text-primary-800 hover:border-primary-300 hover:bg-white/80'
       }`}
     >
-      <div className="flex items-center justify-between">
-        <span className="font-medium">{option.label}</span>
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-medium text-sm sm:text-base">{option.label}</span>
         {selected && (
-          <svg className="w-5 h-5 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
+          <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
         )}
@@ -171,13 +171,13 @@ export default function StyleForm({ onComplete, onBack }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col px-6 py-8">
+    <div className="min-h-screen min-h-dvh flex flex-col px-4 sm:px-6 py-6 sm:py-8 safe-area-top safe-area-bottom">
       <div className="max-w-md w-full mx-auto flex-1 flex flex-col">
         <button
           onClick={handleBack}
-          className="flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-4 transition-colors self-start"
+          className="flex items-center gap-1.5 sm:gap-2 text-primary-600 hover:text-primary-700 mb-3 sm:mb-4 transition-colors self-start active:scale-95 p-1 -ml-1"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
           <span className="text-sm font-medium">Back</span>
@@ -186,18 +186,18 @@ export default function StyleForm({ onComplete, onBack }) {
         <ProgressBar current={currentStep} total={QUESTIONS.length} />
 
         <div className="flex-1 animate-fade-in" key={currentStep}>
-          <p className="text-xs text-primary-500 uppercase tracking-wider mb-2">
+          <p className="text-[10px] sm:text-xs text-primary-500 uppercase tracking-wider mb-1.5 sm:mb-2">
             Question {currentStep + 1} of {QUESTIONS.length}
           </p>
-          <h2 className="text-2xl font-bold text-primary-900 mb-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-primary-900 mb-1.5 sm:mb-2">
             {currentQuestion.question}
           </h2>
           {currentQuestion.subtitle && (
-            <p className="text-primary-600 text-sm mb-6">{currentQuestion.subtitle}</p>
+            <p className="text-primary-600 text-xs sm:text-sm mb-4 sm:mb-6">{currentQuestion.subtitle}</p>
           )}
-          {!currentQuestion.subtitle && <div className="mb-6" />}
+          {!currentQuestion.subtitle && <div className="mb-4 sm:mb-6" />}
 
-          <div className="space-y-3">
+          <div className="space-y-2.5 sm:space-y-3 overflow-y-auto max-h-[calc(100dvh-280px)] sm:max-h-none pb-2">
             {currentQuestion.options.map((option) => (
               currentQuestion.hasImages ? (
                 <HairstyleOption
@@ -218,8 +218,8 @@ export default function StyleForm({ onComplete, onBack }) {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-primary-200/50">
-          <p className="text-xs text-center text-primary-400">
+        <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-primary-200/50">
+          <p className="text-[10px] sm:text-xs text-center text-primary-400">
             Your answers are not stored or shared
           </p>
         </div>

@@ -1,10 +1,10 @@
-# CrownCheck
+# HairstylePredict
 
 **Will this hairstyle actually suit you?**
 
-CrownCheck is an AI-powered web app that predicts how well a chosen hairstyle will suit a Nigerian woman *before* she installs it. It helps women make confident hair decisions by predicting style suitability, maintenance burden, lifestyle alignment, and likelihood of regret.
+HairstylePredict is an AI-powered web app that predicts how well a chosen hairstyle will suit a Nigerian woman *before* she installs it. It helps women make confident hair decisions by predicting style suitability, maintenance burden, lifestyle alignment, and likelihood of regret.
 
-**Live Demo:** [https://crowncheck.vercel.app](https://crowncheck.vercel.app)
+**Live Demo:** [https://hairstylepredict.vercel.app](https://hairstylepredict.vercel.app)
 
 ---
 
@@ -22,7 +22,7 @@ CrownCheck is an AI-powered web app that predicts how well a chosen hairstyle wi
 
 ## What It Does
 
-CrownCheck acts like a smart, honest friend — not judgemental, not preachy, not gimmicky. It provides:
+HairstylePredict acts like a smart, honest friend — not judgemental, not preachy, not gimmicky. It provides:
 
 - **Style Suitability Score** — A percentage range with labels (Great Fit / Good Fit / Mixed Fit / High Maintenance Risk)
 - **Why This Style Works** — 1-2 affirming reasons based on your inputs
@@ -72,8 +72,8 @@ The prediction engine then calculates compatibility based on:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/crowncheck.git
-cd crowncheck
+git clone https://github.com/yourusername/hairstylepredict.git
+cd hairstylepredict
 
 # Install dependencies
 npm install
@@ -97,7 +97,7 @@ This creates a `dist/` folder ready for deployment to any static host.
 ## Project Structure
 
 ```
-crowncheck/
+hairstylepredict/
 ├── src/
 │   ├── components/
 │   │   ├── WelcomeScreen.jsx    # Landing page
@@ -144,6 +144,18 @@ crowncheck/
 - Not a hair growth predictor
 - Not deterministic — personal preference always matters
 - Not a replacement for professional stylist consultation
+
+---
+
+## Photo Disclaimer
+
+All photos used in this application are stock images sourced from [Unsplash](https://unsplash.com) and are used for **illustration purposes only**. These images:
+
+- Do not represent actual users of HairstylePredict
+- Do not imply endorsement by the individuals pictured
+- Are used under the Unsplash license for demonstrative purposes
+
+If you are a photographer or subject featured in any image and would like it removed, please open an issue or contact us.
 
 ---
 

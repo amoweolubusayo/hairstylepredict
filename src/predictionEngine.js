@@ -1,4 +1,4 @@
-// CrownCheck Prediction Engine
+// HairstylePredict Prediction Engine
 // Based on style patterns, lifestyle compatibility, and Nigerian hair culture context
 
 const HAIRSTYLE_DATA = {
