@@ -1,16 +1,183 @@
-# React + Vite
+# CrownCheck
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Will this hairstyle actually suit you?**
 
-Currently, two official plugins are available:
+CrownCheck is an AI-powered web app that predicts how well a chosen hairstyle will suit a Nigerian woman *before* she installs it. It helps women make confident hair decisions by predicting style suitability, maintenance burden, lifestyle alignment, and likelihood of regret.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Live Demo:** [https://crowncheck.vercel.app](https://crowncheck.vercel.app)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Screenshots
 
-## Expanding the ESLint configuration
+<p align="center">
+  <img src="screenshots/01-welcome.png" alt="Welcome Screen" width="250" />
+  <img src="screenshots/02-form-hairstyle.png" alt="Style Selection" width="250" />
+  <img src="screenshots/04-results.png" alt="Results" width="250" />
+</p>
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## What It Does
+
+CrownCheck acts like a smart, honest friend — not judgemental, not preachy, not gimmicky. It provides:
+
+- **Style Suitability Score** — A percentage range with labels (Great Fit / Good Fit / Mixed Fit / High Maintenance Risk)
+- **Why This Style Works** — 1-2 affirming reasons based on your inputs
+- **What to Watch Out For** — Realistic challenges or risks
+- **Style Adjustment Tips** — Actionable tweaks to improve outcomes
+- **Confidence Note** — Reassurance that personal preference matters
+
+---
+
+## How It Works
+
+Users answer 6 quick questions:
+
+| Question | Options |
+|----------|---------|
+| **Hairstyle** | Knotless braids, Box braids, Frontal/Closure, Glueless wig, Silk press, Twists/Locs, Cornrows |
+| **Face Shape** | Oval, Round, Square, Heart, Not sure |
+| **Forehead** | Small, Medium, Prominent, Not sure |
+| **Lifestyle** | Very busy, Office/structured, Mostly indoors, Active/gym |
+| **Attention Comfort** | Subtle, Balanced, Neutral, Bold |
+| **Maintenance Tolerance** | Low, Medium, High |
+
+The prediction engine then calculates compatibility based on:
+- Visual balance principles (face shape vs hairstyle)
+- Lifestyle compatibility
+- Maintenance realism
+- Nigerian climate and social context
+- Common regret patterns observed in hair decisions
+
+---
+
+## Tech Stack
+
+- **React 19** — UI framework
+- **Vite** — Build tool
+- **Tailwind CSS 4** — Styling
+- **Custom Rule Engine** — Deterministic AI logic (no API dependencies)
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Node.js 18+ installed
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/crowncheck.git
+cd crowncheck
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+This creates a `dist/` folder ready for deployment to any static host.
+
+---
+
+## Project Structure
+
+```
+crowncheck/
+├── src/
+│   ├── components/
+│   │   ├── WelcomeScreen.jsx    # Landing page
+│   │   ├── StyleForm.jsx        # 6-question form
+│   │   └── Results.jsx          # Prediction display
+│   ├── predictionEngine.js      # Rule-based scoring logic
+│   ├── App.jsx                  # Main app
+│   ├── main.jsx                 # Entry point
+│   └── index.css                # Tailwind + custom styles
+├── screenshots/                 # App screenshots
+├── index.html
+├── vite.config.js
+└── package.json
+```
+
+---
+
+## Target Audience
+
+**Primary:**
+- Nigerian women (18–45)
+- Natural, relaxed, or protective-style wearers
+- Budget- and time-conscious
+- Emotionally intelligent, practical
+
+**Secondary:**
+- African women globally who relate to Nigerian hair culture
+
+---
+
+## Design Principles
+
+- **Warm** — Supportive, not clinical
+- **Honest** — Realistic predictions, not hype
+- **Non-judgemental** — No shaming language
+- **Nigerian-context aware** — Climate, culture, and lifestyle considerations
+- **Empowering** — Builds confidence, doesn't create anxiety
+
+---
+
+## What This App Is NOT
+
+- Not a medical or dermatological app
+- Not a hair growth predictor
+- Not deterministic — personal preference always matters
+- Not a replacement for professional stylist consultation
+
+---
+
+## Deployment
+
+The app is deployed on Vercel's free tier:
+- Automatic HTTPS
+- Global CDN
+- Zero configuration needed
+
+To deploy your own instance:
+
+```bash
+npm install -g vercel
+vercel login
+vercel deploy --prod
+```
+
+---
+
+## License
+
+MIT
+
+---
+
+## Contributing
+
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest new hairstyles to add
+- Improve the prediction algorithm
+- Enhance the UI/UX
+
+---
+
+<p align="center">
+  <strong>Made with care for every crown.</strong>
+</p>
