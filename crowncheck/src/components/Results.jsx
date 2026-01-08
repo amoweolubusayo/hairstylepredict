@@ -1,4 +1,15 @@
-function ScoreRing({ score, label, labelColor }) {
+// Hairstyle images - Black women with various styles
+const HAIRSTYLE_IMAGES = {
+  'Knotless Braids': 'https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?w=200&h=200&fit=crop&crop=face',
+  'Box Braids': 'https://images.unsplash.com/photo-1611432579699-484f7990b127?w=200&h=200&fit=crop&crop=face',
+  'Frontal / Closure Wig': 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop&crop=face',
+  'Glueless Wig': 'https://images.unsplash.com/photo-1592124549776-a7f0cc973b24?w=200&h=200&fit=crop&crop=face',
+  'Silk Press': 'https://images.unsplash.com/photo-1536896407451-6e3dd976edd1?w=200&h=200&fit=crop&crop=face',
+  'Twists / Locs': 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=200&h=200&fit=crop&crop=face',
+  'Cornrows / Natural Styles': 'https://images.unsplash.com/photo-1594123708143-1c9c58b94a65?w=200&h=200&fit=crop&crop=face',
+};
+
+function ScoreRing({ score, label, labelColor, styleImage, styleName }) {
   const radius = 58;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (score / 100) * circumference;
@@ -14,36 +25,47 @@ function ScoreRing({ score, label, labelColor }) {
 
   return (
     <div className="relative flex flex-col items-center">
-      <svg className="progress-ring w-36 h-36" viewBox="0 0 128 128">
-        <circle
-          className="text-primary-200"
-          strokeWidth="8"
-          stroke="currentColor"
-          fill="transparent"
-          r={radius}
-          cx="64"
-          cy="64"
-        />
-        <circle
-          className="progress-ring-circle"
-          strokeWidth="8"
-          strokeLinecap="round"
-          stroke={colors.ring}
-          fill="transparent"
-          r={radius}
-          cx="64"
-          cy="64"
-          style={{
-            strokeDasharray: circumference,
-            strokeDashoffset: offset,
-          }}
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-bold text-primary-900">{score}%</span>
+      <div className="relative">
+        <svg className="progress-ring w-40 h-40" viewBox="0 0 128 128">
+          <circle
+            className="text-primary-200"
+            strokeWidth="6"
+            stroke="currentColor"
+            fill="transparent"
+            r={radius}
+            cx="64"
+            cy="64"
+          />
+          <circle
+            className="progress-ring-circle"
+            strokeWidth="6"
+            strokeLinecap="round"
+            stroke={colors.ring}
+            fill="transparent"
+            r={radius}
+            cx="64"
+            cy="64"
+            style={{
+              strokeDasharray: circumference,
+              strokeDashoffset: offset,
+            }}
+          />
+        </svg>
+        {/* Hairstyle image in center */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <img
+            src={styleImage}
+            alt={styleName}
+            className="w-28 h-28 rounded-full object-cover border-4 border-white shadow-lg"
+          />
+        </div>
+      </div>
+      {/* Score badge */}
+      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-white rounded-full px-3 py-1 shadow-md border border-primary-100">
+        <span className="text-xl font-bold text-primary-900">{score}%</span>
       </div>
       <div
-        className="mt-3 px-4 py-1.5 rounded-full text-sm font-semibold"
+        className="mt-6 px-4 py-1.5 rounded-full text-sm font-semibold"
         style={{ backgroundColor: colors.bg, color: colors.text }}
       >
         {label}
@@ -73,6 +95,8 @@ function Section({ icon, title, children, delay = 0 }) {
 }
 
 export default function Results({ prediction, onStartOver }) {
+  const styleImage = HAIRSTYLE_IMAGES[prediction.styleName] || HAIRSTYLE_IMAGES['Knotless Braids'];
+
   return (
     <div className="min-h-screen px-6 py-8">
       <div className="max-w-md mx-auto">
@@ -85,8 +109,10 @@ export default function Results({ prediction, onStartOver }) {
             score={prediction.score}
             label={prediction.label}
             labelColor={prediction.labelColor}
+            styleImage={styleImage}
+            styleName={prediction.styleName}
           />
-          <p className="text-sm text-primary-500 mt-3">
+          <p className="text-sm text-primary-500 mt-4">
             Suitability range: {prediction.scoreRange}
           </p>
         </div>

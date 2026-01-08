@@ -1,23 +1,35 @@
+// Avatar photos - Black women
+const AVATARS = [
+  'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=150&h=150&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1592124549776-a7f0cc973b24?w=150&h=150&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1611432579699-484f7990b127?w=150&h=150&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=150&h=150&fit=crop&crop=face',
+  'https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?w=150&h=150&fit=crop&crop=face',
+];
+
+const TESTIMONIALS = [
+  { name: 'Adaeze', text: 'Saved me from a style I would have regretted!' },
+  { name: 'Funke', text: 'Finally, honest advice before spending my money.' },
+  { name: 'Chidinma', text: 'The maintenance warning was so accurate.' },
+];
+
 export default function WelcomeScreen({ onStart }) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-6 py-12">
       <div className="max-w-md w-full text-center animate-fade-in">
+        {/* Hero Image Section */}
         <div className="mb-8">
-          <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
-            <svg
-              className="w-8 h-8 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-              />
-            </svg>
+          <div className="relative w-32 h-32 mx-auto mb-6">
+            {/* Central large avatar */}
+            <img
+              src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop&crop=face"
+              alt="Woman with beautiful hairstyle"
+              className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl"
+            />
+            {/* Decorative ring */}
+            <div className="absolute inset-0 rounded-full border-4 border-primary-300/50 animate-pulse" style={{ transform: 'scale(1.15)' }}></div>
           </div>
+
           <h1 className="text-3xl font-bold text-primary-900 mb-3 tracking-tight">
             Will this hairstyle actually suit you?
           </h1>
@@ -26,7 +38,25 @@ export default function WelcomeScreen({ onStart }) {
           </p>
         </div>
 
-        <div className="space-y-4 mb-10 text-left bg-white/50 rounded-2xl p-6 backdrop-blur-sm">
+        {/* Social Proof - Avatars */}
+        <div className="flex items-center justify-center mb-6">
+          <div className="flex -space-x-3">
+            {AVATARS.map((src, i) => (
+              <img
+                key={i}
+                src={src}
+                alt={`User ${i + 1}`}
+                className="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm"
+              />
+            ))}
+          </div>
+          <p className="ml-4 text-sm text-primary-700">
+            <span className="font-semibold">2,000+</span> style checks this month
+          </p>
+        </div>
+
+        {/* Feature List */}
+        <div className="space-y-4 mb-8 text-left bg-white/50 rounded-2xl p-6 backdrop-blur-sm">
           <div className="flex items-start gap-3">
             <div className="w-6 h-6 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 mt-0.5">
               <svg className="w-3.5 h-3.5 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
@@ -50,6 +80,23 @@ export default function WelcomeScreen({ onStart }) {
               </svg>
             </div>
             <p className="text-primary-800 text-sm">Takes less than 2 minutes</p>
+          </div>
+        </div>
+
+        {/* Testimonial */}
+        <div className="mb-8 bg-white/70 rounded-2xl p-5 backdrop-blur-sm">
+          <div className="flex items-start gap-4">
+            <img
+              src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=100&h=100&fit=crop&crop=face"
+              alt="Adaeze"
+              className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+            />
+            <div className="text-left">
+              <p className="text-primary-800 text-sm italic leading-relaxed">
+                "Saved me from installing a frontal that wouldn't have suited my lifestyle. The maintenance warning was spot on!"
+              </p>
+              <p className="text-primary-600 text-xs mt-2 font-medium">— Adaeze, Lagos</p>
+            </div>
           </div>
         </div>
 

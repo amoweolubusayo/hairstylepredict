@@ -13,8 +13,10 @@ CrownCheck is an AI-powered web app that predicts how well a chosen hairstyle wi
 <p align="center">
   <img src="screenshots/01-welcome.png" alt="Welcome Screen" width="250" />
   <img src="screenshots/02-form-hairstyle.png" alt="Style Selection" width="250" />
-  <img src="screenshots/04-results.png" alt="Results" width="250" />
+  <img src="screenshots/03-results.png" alt="Results" width="250" />
 </p>
+
+*Featuring photos of Black women throughout the app experience.*
 
 ---
 

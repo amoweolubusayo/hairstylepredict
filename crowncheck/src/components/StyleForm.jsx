@@ -1,9 +1,21 @@
 import { useState } from 'react';
 
+// Hairstyle images - Black women with various styles
+const HAIRSTYLE_IMAGES = {
+  knotless: 'https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?w=120&h=120&fit=crop&crop=face',
+  box_braids: 'https://images.unsplash.com/photo-1611432579699-484f7990b127?w=120&h=120&fit=crop&crop=face',
+  frontal: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&h=120&fit=crop&crop=face',
+  glueless_wig: 'https://images.unsplash.com/photo-1592124549776-a7f0cc973b24?w=120&h=120&fit=crop&crop=face',
+  silk_press: 'https://images.unsplash.com/photo-1536896407451-6e3dd976edd1?w=120&h=120&fit=crop&crop=face',
+  twists: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=120&h=120&fit=crop&crop=face',
+  cornrows: 'https://images.unsplash.com/photo-1594123708143-1c9c58b94a65?w=120&h=120&fit=crop&crop=face',
+};
+
 const QUESTIONS = [
   {
     id: 'hairstyle',
     question: 'What hairstyle are you considering?',
+    hasImages: true,
     options: [
       { value: 'knotless', label: 'Knotless Braids' },
       { value: 'box_braids', label: 'Box Braids' },
@@ -76,6 +88,35 @@ function ProgressBar({ current, total }) {
         style={{ width: `${percentage}%` }}
       />
     </div>
+  );
+}
+
+function HairstyleOption({ option, selected, onClick }) {
+  return (
+    <button
+      onClick={() => onClick(option.value)}
+      className={`w-full text-left p-3 rounded-xl border-2 transition-all duration-200 ${
+        selected
+          ? 'border-primary-500 bg-primary-50'
+          : 'border-primary-200/60 bg-white/60 hover:border-primary-300 hover:bg-white/80'
+      }`}
+    >
+      <div className="flex items-center gap-4">
+        <img
+          src={HAIRSTYLE_IMAGES[option.value]}
+          alt={option.label}
+          className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
+        />
+        <span className={`font-medium ${selected ? 'text-primary-900' : 'text-primary-800'}`}>
+          {option.label}
+        </span>
+        {selected && (
+          <svg className="w-5 h-5 text-primary-600 ml-auto" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+          </svg>
+        )}
+      </div>
+    </button>
   );
 }
 
@@ -158,12 +199,21 @@ export default function StyleForm({ onComplete, onBack }) {
 
           <div className="space-y-3">
             {currentQuestion.options.map((option) => (
-              <OptionButton
-                key={option.value}
-                option={option}
-                selected={answers[currentQuestion.id] === option.value}
-                onClick={handleSelect}
-              />
+              currentQuestion.hasImages ? (
+                <HairstyleOption
+                  key={option.value}
+                  option={option}
+                  selected={answers[currentQuestion.id] === option.value}
+                  onClick={handleSelect}
+                />
+              ) : (
+                <OptionButton
+                  key={option.value}
+                  option={option}
+                  selected={answers[currentQuestion.id] === option.value}
+                  onClick={handleSelect}
+                />
+              )
             ))}
           </div>
         </div>
